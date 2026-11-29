@@ -673,3 +673,11 @@ button{-webkit-appearance:none;appearance:none}
 .carta .chip[aria-selected="true"]:before{background:var(--coral)}
 .carta .chip[aria-selected="true"] .chip__meta{color:#5f8581}
 @media (max-width:620px){.carta .chart__tag{display:none}.carta .chart__cap{font-size:8px;left:10px;right:10px;bottom:7px}}
+
+/* yates: galería de fotos reales en cada barco */
+.boat{padding-top:0;overflow:hidden}
+.boat__img{position:relative;aspect-ratio:4/3;margin:0 -22px 20px;background:#0d2352}
+.boat--big .boat__img{margin:0 -22px 20px}
+.boat:hover .gal__nav{opacity:1}
+.boat__count{position:absolute;top:12px;right:12px;font:600 11px var(--head);letter-spacing:.04em;background:rgba(13,35,82,.7);color:#fff;padding:4px 9px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.boat__note{position:absolute;left:12px;bottom:12px;font:600 11.5px var(--head);background:rgba(255,255,255,.92);color:var(--navy);padding:5px 10px;border-radius:999px}
