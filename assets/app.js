@@ -107,13 +107,13 @@ const YATES_TOUR = {
 };
 const TOURS = Object.fromEntries([...N.tours, YATES_TOUR].map(t => [t.id, t]));
 const GAL = {
-  'es-balandra': ['f-08619', 'g-balandra-2', 'f-08765', 'f-08798', 'f-08643'],
-  'es-privado': ['g-esp-privado', 'f-08934', 'f-08710', 't-esp'],
-  'balandra-privado': ['g-balandra-1', 'f-08632', 'g-balandra-2'],
+  'es-balandra': ['g-balandra-2', 't-es', 'f-08619', 'f-08765', 'f-08798', 'f-08643'],
+  'es-privado': ['g-esp-privado', 't-esp', 'f-08934', 'f-08710'],
+  'balandra-privado': ['g-balandra-1', 'f-08632'],
   'pesca': ['t-pesca'],
   'cerralvo': ['g-cerralvo-2', 'g-cerralvo-1'],
   'tiburon': ['g-tiburon-1', 'g-tiburon-2'],
-  'yates': ['y-sr-4', 'y-cc-5', 'y-sr-2', 'y-sr-3']
+  'yates': ['t-yates']
 };
 const ORDER = ['es-balandra', 'tiburon', 'cerralvo', 'es-privado', 'balandra-privado', 'pesca', 'yates'];
 const yateById = (id) => N.yates.find(y => y.id === id);
@@ -687,7 +687,7 @@ const sheet = $('#sheet');
 const sh = { v: 'es-balandra', fecha: '', personas: 2, adultos: 2, menores: 0 };
 const shSel = $('.js-sh-tour'), shF = $('.js-sh-fecha');
 shF.min = today;
-const SH_IMG = (v) => v === 'yate:sea-ray-40' ? 'y-sr-4' : v === 'yate:chris-craft-45' ? 'y-cc-5' : v.startsWith('yate:') ? 'y-sr-2' : v === 'cerralvo:privado' ? GAL.cerralvo[0] : (GAL[v] || ['t-es'])[0];
+const SH_IMG = (v) => v.startsWith('yate:') ? 't-yates' : v === 'cerralvo:privado' ? GAL.cerralvo[0] : (GAL[v] || ['t-es'])[0];
 function shStepper(key, label, min, max) {
   const wrap = document.createElement('div'); wrap.className = 'stepper';
   const id = 'sh-' + key;
@@ -783,7 +783,7 @@ function paintExtras() {
 /* ---------- portada: el fondo cambia con el tour elegido ---------- */
 const heroAlts = $$('.hero__alt');
 const heroStage = $('.hero__stage');
-const HERO_BG = { 'es-balandra': null, 'tiburon': 'g-tiburon-2', 'cerralvo': 'g-cerralvo-2', 'cerralvo:privado': 'g-cerralvo-2', 'es-privado': 'f-08934', 'balandra-privado': 'g-balandra-1', 'pesca': 't-pesca', 'yate:yate-8': 'y-sr-2', 'yate:sea-ray-40': 'y-sr-4', 'yate:chris-craft-45': 'y-cc-5' };
+const HERO_BG = { 'es-balandra': null, 'tiburon': 't-tiburon', 'cerralvo': 't-cerralvo', 'cerralvo:privado': 't-cerralvo', 'es-privado': 'd-isla', 'balandra-privado': 't-bal', 'pesca': null, 'yate:yate-8': 'f-08559', 'yate:sea-ray-40': 'f-08559', 'yate:chris-craft-45': 'f-08559' };
 let heroCur = -1, heroWant = null;
 function heroBg(v) {
   const img = HERO_BG[v] || null;
