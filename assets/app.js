@@ -783,7 +783,7 @@ function paintExtras() {
 /* ---------- portada: el fondo cambia con el tour elegido ---------- */
 const heroAlts = $$('.hero__alt');
 const heroStage = $('.hero__stage');
-const HERO_BG = { 'es-balandra': null, 'tiburon': 't-tiburon', 'cerralvo': 't-cerralvo', 'cerralvo:privado': 't-cerralvo', 'es-privado': 'd-isla', 'balandra-privado': 't-bal', 'pesca': null, 'yate:yate-8': 'f-08559', 'yate:sea-ray-40': 'f-08559', 'yate:chris-craft-45': 'f-08559' };
+const HERO_BG = { 'es-balandra': null, 'tiburon': 't-tiburon', 'cerralvo': 'g-cerralvo-2', 'cerralvo:privado': 'g-cerralvo-2', 'es-privado': 'f-08710', 'balandra-privado': 't-bal', 'pesca': null, 'yate:yate-8': 'f-08559', 'yate:sea-ray-40': 'y-sr-4', 'yate:chris-craft-45': 'y-cc-5' };
 let heroCur = -1, heroWant = null;
 function heroBg(v) {
   const img = HERO_BG[v] || null;

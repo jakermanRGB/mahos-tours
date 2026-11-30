@@ -681,3 +681,12 @@ button{-webkit-appearance:none;appearance:none}
 .boat:hover .gal__nav{opacity:1}
 .boat__count{position:absolute;top:12px;right:12px;font:600 11px var(--head);letter-spacing:.04em;background:rgba(13,35,82,.7);color:#fff;padding:4px 9px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .boat__note{position:absolute;left:12px;bottom:12px;font:600 11.5px var(--head);background:rgba(255,255,255,.92);color:var(--navy);padding:5px 10px;border-radius:999px}
+/* portada por tour: que la foto se vea viva, solo con el desvanecido negro */
+.hero__scrim{transition:opacity 1.2s var(--ease-io)}
+.hero__stage.alt-on .hero__scrim{opacity:.25}
+.hero__alt{object-position:50% 60%}
+@media (max-width:720px){.hero__alt{object-position:50% 65%}}
+@media (max-width:720px){
+  .hero__stage.alt-on{background:#08131f}
+  .hero__alt{height:64%;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}
+}
