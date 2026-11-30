@@ -153,7 +153,7 @@ window.I18N = {
     "dest.c.alt": "El Hongo rock and the turquoise water of Balandra",
     "dest.c.k": "Balandra",
     "dest.c.t": "El Hongo",
-    "dest.d.alt": "Boats pulled up on a beach on Espíritu Santo Island",
+    "dest.d.alt": "Ceviche tostadas served on the beach",
     "dest.d.k": "Espíritu Santo Island",
     "dest.d.t": "Lunch on the beach",
     "dest.e.alt": "A school of mobula rays swimming in the Sea of Cortez",
