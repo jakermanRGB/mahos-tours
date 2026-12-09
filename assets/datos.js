@@ -5,8 +5,8 @@ window.NEGOCIO = {
   nombre: "Maho's Tours La Paz",
   giro: "TravelAgency",
   demo: true,
-  telefono: "+526120000000",          // POR CONFIRMAR: número de muestra
-  whatsapp: "526120000000",           // POR CONFIRMAR: número de muestra (solo dígitos, con 52)
+  telefono: "+526122304220",
+  whatsapp: "526122304220",           // solo dígitos, con 52
   instagram: "https://www.instagram.com/mahostours/",
   facebook: "https://www.facebook.com/Mahostours",
   zona_horaria: "America/Mazatlan",

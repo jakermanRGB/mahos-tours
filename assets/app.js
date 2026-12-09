@@ -22,7 +22,7 @@ const UI = {
     boat_pp: (m, p) => `≈ ${m} por persona si van ${p}`, primera: 'Ideal para tu primera vez', recom: 'Lo más recomendado',
     viento: '¿Viento? Si Capitanía de Puerto cierra la navegación, cambiamos tu fecha.', cerr_priv: 'Isla Cerralvo (privado)',
     hint: { familia: 'Para ir con niños: compartido con precio de menor, tiburón ballena y Balandra.', pareja: 'Para dos: privados, agua clara y playa a su ritmo.', amigos: 'Para el grupo: yates con capitán, chef y bebidas; sale más barato por cabeza.', mar: 'Para nadar con fauna: tiburón ballena, mobulas y lobos marinos.', pesca: 'Para pescar: lancha privada desde las 6:30 a.m.' },
-    msg: (t) => `Tour: ${t.tour}. Fecha: ${t.fecha}. ${t.gente}. Total estimado: ${t.total}.`,
+    msg: (t) => `Me interesa este tour: ${t.tour}. Fecha: ${t.fecha}. ${t.gente}. Total estimado: ${t.total}.`,
     gente_ad: (a, m) => `Personas: ${a} adulto${a === 1 ? '' : 's'}${m ? `, ${m} menor${m === 1 ? '' : 'es'}` : ''}`,
     gente: (p) => `Personas: ${p}`
   },
@@ -39,14 +39,15 @@ const UI = {
     boat_pp: (m, p) => `≈ ${m} per person for ${p}`, primera: 'Best for first-timers', recom: 'Top pick',
     viento: 'Windy? If the Port Captain closes the harbor, we move your date.', cerr_priv: 'Cerralvo Island (private)',
     hint: { familia: 'With kids: the shared tour with kids pricing, whale sharks and Balandra.', pareja: 'For two: private tours, clear water and a beach at your pace.', amigos: 'For the crew: yachts with a captain, chef and drinks; cheaper per head.', mar: 'To swim with wildlife: whale sharks, mobula rays and sea lions.', pesca: 'To fish: a private boat from 6:30 a.m.' },
-    msg: (t) => `Tour: ${t.tour}. Date: ${t.fecha}. ${t.gente}. Estimated total: ${t.total}.`,
+    msg: (t) => `I'm interested in this tour: ${t.tour}. Date: ${t.fecha}. ${t.gente}. Estimated total: ${t.total}.`,
     gente_ad: (a, m) => `Guests: ${a} adult${a === 1 ? '' : 's'}${m ? `, ${m} kid${m === 1 ? '' : 's'}` : ''}`,
     gente: (p) => `Guests: ${p}`
   }
 };
 const u = () => UI[lang];
 const money = (n) => '$' + new Intl.NumberFormat(lang === 'en' ? 'en-US' : 'es-MX', { maximumFractionDigits: 0 }).format(n) + ' MXN';
-const waLink = (extra = '') => `https://wa.me/${N.whatsapp}?text=${encodeURIComponent(N.wa_mensaje[lang] + (extra ? ' ' + extra : ''))}`;
+const WA_HOLA = { es: "Hola Maho's Tours, vi su página.", en: "Hi Maho's Tours! I found your website." };
+const waLink = (extra = '') => `https://wa.me/${N.whatsapp}?text=${encodeURIComponent(extra ? WA_HOLA[lang] + ' ' + extra : N.wa_mensaje[lang])}`;
 const dirLink = (q) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`;
 function track(name, data = {}) {
   try {
@@ -60,7 +61,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="https://wa.me/"], a[href^="tel:"], a[href*="google.com/maps/dir"]');
   if (!a || a.classList.contains('js-sheet')) return;
   const kind = a.href.startsWith('tel:') ? 'llamar' : a.href.includes('maps/dir') ? 'como_llegar' : 'whatsapp';
-  const m = decodeURIComponent(a.href).match(/Tour: ([^.]+)\./);
+  const m = decodeURIComponent(a.href).match(/tour: ([^.]+)\./i);
   track('clic_' + kind, { tour: m ? m[1] : '', lugar: a.className.split(' ')[0] || a.tagName });
 }, true);
 function paintLinks() {
@@ -628,7 +629,7 @@ function renderCards() {
       $('.gal__nav--next', liEl).addEventListener('click', e => { e.stopPropagation(); go(1); });
     }
     const rb = $('.js-route', liEl); rb.textContent = u().verruta; rb.addEventListener('click', () => goToTour(id));
-    const a = $('.card__btns a', liEl); a.textContent = u().reservar; a.href = waLink(`Tour: ${t.id === 'yates' ? u().yateChip : t.nombre[lang]}.`);
+    const a = $('.card__btns a', liEl); a.textContent = u().reservar; a.href = waLink(`${lang === 'en' ? "I'm interested in this tour" : 'Me interesa este tour'}: ${t.id === 'yates' ? u().yateChip : t.nombre[lang]}.`);
     a.classList.add('js-sheet'); a.dataset.tour = t.id === 'yates' ? 'yate:chris-craft-45' : id;
     ul.appendChild(liEl);
   });
