@@ -127,18 +127,15 @@ window.NEGOCIO = {
       duracion: 6, horario: null, salida: "ventana", capacidad: 11,
       ruta: ["ventana", "cerralvo", "ventana"],
       actividades: {
-        es: ["Snorkel safari en Isla Cerralvo", "Exploración de la vida marina con guía naturalista", "Posible avistamiento de delfines, mobulas y orcas", "Con algunos guías: dron e hidrófono para ver y escuchar el mar desde otra perspectiva"],
-        en: ["Snorkel safari at Cerralvo Island", "Marine life exploring with a naturalist guide", "Chance to spot dolphins, mobula rays and orcas", "With some guides: a drone and a hydrophone to see and hear the sea from another angle"]
+        es: ["Snorkel safari en Isla Cerralvo", "Exploración de la vida marina con guía naturalista", "Posible avistamiento de delfines, mobulas y orcas"],
+        en: ["Snorkel safari at Cerralvo Island", "Marine life exploring with a naturalist guide", "Chance to spot dolphins, mobula rays and orcas"]
       },
       incluye: {
         es: ["6 horas en el mar", "Guía naturalista certificada y capitán local pescador", "Equipo de snorkel: aletas, máscara y snorkel", "Lunch casero fresquito, snack y fruta", "Fotos del día, compartidas después", "Panga privada y cómoda, hasta 11 personas"],
         en: ["6 hours on the water", "Certified naturalist guide and a local fisherman captain", "Snorkel gear: fins, mask and snorkel", "Fresh homemade lunch, snack and fruit", "Photos of the day, shared afterwards", "A comfortable private panga, up to 11 guests"]
       },
-      noincluye: {
-        es: ["Traje de neopreno: se renta en $200 por traje"],
-        en: ["Wetsuit: available to rent for $200 MXN each"]
-      },
-      nota: { es: "El tiempo en el mar depende del clima y de la vida marina del día. Si el guía lleva dron e hidrófono, también comparte las fotos y los datos de ciencia que se tomen.", en: "Time on the water depends on the weather and the day's marine life. If your guide brings the drone and hydrophone, the photos and science data are shared with you too." },
+      noincluye: null,
+      nota: { es: "El tiempo en el mar depende del clima y de la vida marina del día.", en: "Time on the water depends on the weather and the day's marine life." },
       precios: [ { etiqueta: { es: "Por persona", en: "Per person" }, monto: 3000, por: "persona" } ],
       cobro: "persona"
     },
