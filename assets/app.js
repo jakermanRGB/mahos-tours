@@ -17,7 +17,7 @@ const UI = {
     hasta: 'hasta', abierto: 'Contestando WhatsApp ahora', cerrado: 'Fuera de horario · te contestamos a las ',
     horario: 'Todos los días · 9:00 a 19:00', yateChip: 'Yate de día completo',
     desde: 'Desde', por_persona: 'por persona', por_barco: 'por embarcación', total_est: 'total estimado',
-    verruta: 'Ver ruta', reservar: 'Reservar', sale: 'Sale de', km: 'km del malecón', km_v: 'km desde La Ventana',
+    verruta: 'Ver ruta', reservar: 'Reservar', sale: 'Sale de', km: 'km del malecón', km_v: 'km desde Ensenada de los Muertos',
     cu: (m, p) => `o ${m} c/u si van ${p}`, cu_desde: (m, p) => `desde ${m} c/u si van ${p}`, aprox_pp: (m) => `≈ ${m} por persona`, pp: (m) => `${m} por persona`,
     boat_pp: (m, p) => `≈ ${m} por persona si van ${p}`, primera: 'Ideal para tu primera vez', recom: 'Lo más recomendado',
     viento: '¿Viento? Si Capitanía de Puerto cierra la navegación, cambiamos tu fecha.', cerr_priv: 'Isla Cerralvo (privado)',
@@ -36,7 +36,7 @@ const UI = {
     hasta: 'up to', abierto: 'Answering WhatsApp now', cerrado: 'After hours · we reply at ',
     horario: 'Every day · 9 a.m. to 7 p.m.', yateChip: 'Full-day yacht',
     desde: 'From', por_persona: 'per person', por_barco: 'per boat', total_est: 'estimated total',
-    verruta: 'See route', reservar: 'Book', sale: 'Departs', km: 'km from the boardwalk', km_v: 'km from La Ventana',
+    verruta: 'See route', reservar: 'Book', sale: 'Departs', km: 'km from the boardwalk', km_v: 'km from Ensenada de los Muertos',
     cu: (m, p) => `or ${m} each for ${p}`, cu_desde: (m, p) => `from ${m} each for ${p}`, aprox_pp: (m) => `≈ ${m} per person`, pp: (m) => `${m} per person`,
     boat_pp: (m, p) => `≈ ${m} per person for ${p}`, primera: 'Best for first-timers', recom: 'Top pick',
     viento: 'Windy? If the Port Captain closes the harbor, we move your date.', cerr_priv: 'Cerralvo Island (private)',
@@ -155,7 +155,7 @@ function totalFor(id, p, extra = {}) {
 const W = 1000, H = 950;
 const proj = (lat, lon) => [(lon + 110.5) / 0.75 * W, (24.65 - lat) / 0.65 * H];
 const P = {};
-Object.entries(N.paradas).forEach(([k, v]) => { P[k] = proj(v.lat, v.lon); });
+Object.entries(N.paradas).forEach(([k, v]) => { P[k] = v.xy || proj(v.lat, v.lon); });
 const km = (a, b) => {
   const A = N.paradas[a], B = N.paradas[b], R = 6371, rad = Math.PI / 180;
   const dLat = (B.lat - A.lat) * rad, dLon = (B.lon - A.lon) * rad;
@@ -181,7 +181,7 @@ const VIA = {
   'marina>balandra': [[222,690],[205,620],[206,540],[216,500]],
   'marina>pesca': [[222,690],[205,620],[206,540],[214,460],[240,415],[300,380],[350,345]],
   'muelle>ballena': [[236,702],[212,684]],
-  'ventana>cerralvo': [[735,830],[752,720],[760,630]],
+  'ventana>cerralvo': [[870,830],[840,770],[805,690],[785,620]],
   'marina>gabriel': [[222,690],[205,620],[206,540],[210,440],[205,385],[175,345]],
   'gabriel>balandra': [[175,345],[205,385],[214,430],[222,460]],
   'balandra>loberita': [[224,452],[222,420]],
@@ -274,11 +274,11 @@ function sizeText() {
   $('.chart').classList.toggle('compact', wpx > 0 && wpx < 620);
   svg.style.setProperty('--u', k.toFixed(4));
   $$('.stop circle', svg).forEach(c => c.setAttribute('r', (11 * k).toFixed(2)));
-  $$('.stop .lab', svg).forEach(t => { t.setAttribute('dx', (16 * k).toFixed(2)); t.setAttribute('dy', (5 * k).toFixed(2)); });
+  $$('.stop .lab', svg).forEach(t => { const L = t.classList.contains('lab--left'); if (L) t.setAttribute('text-anchor', 'end'); t.setAttribute('dx', ((L ? -16 : 16) * k).toFixed(2)); t.setAttribute('dy', (5 * k).toFixed(2)); });
   const cmp = wpx > 0 && wpx < 620;
   $$('.pin .dot', svg).forEach(c => c.setAttribute('r', ((c.closest('.pin--home') ? 8 : cmp ? 11 : 7) * k).toFixed(2)));
   $$('.pin .ring', svg).forEach(c => c.setAttribute('r', (8 * k).toFixed(2)));
-  $$('.pin .lab', svg).forEach(t => { t.setAttribute('dx', (14 * k).toFixed(2)); t.setAttribute('dy', (1 * k).toFixed(2)); });
+  $$('.pin .lab', svg).forEach(t => { const L = t.classList.contains('lab--left'); if (L) t.setAttribute('text-anchor', 'end'); t.setAttribute('dx', ((L ? -14 : 14) * k).toFixed(2)); t.setAttribute('dy', (1 * k).toFixed(2)); });
   $$('.pin .km', svg).forEach(t => { t.setAttribute('dx', (14 * k).toFixed(2)); t.setAttribute('dy', (15 * k).toFixed(2)); });
   const boat = $('.boat-shape', svg);
   if (boat) boat.setAttribute('transform', `scale(${(1.1 * k).toFixed(3)})`);
@@ -292,13 +292,14 @@ function drawOverview(animate) {
   clearPins();
   fitTo(null);
   const pins = $('.chart__pins', svg), rays = $('.chart__rays', svg);
-  const homes = [['muelle', lang === 'en' ? 'Boardwalk · departures' : 'Malecón · salidas'], ['ventana', 'La Ventana']];
+  const homes = [['muelle', lang === 'en' ? 'Boardwalk · departures' : 'Malecón · salidas'], ['ventana', 'Ensenada de los Muertos']];
   homes.forEach(([k, label], i) => {
     const [x, y] = P[k];
     const g = svgEl('g', { class: 'pin pin--home' + (animate ? '' : ' on'), transform: `translate(${x} ${y})` }, pins);
     const d = svgEl('g', { class: 'drop' }, g);
     svgEl('circle', { class: 'ring' }, d); svgEl('circle', { class: 'dot' }, d);
     const t = svgEl('text', { class: 'lab sc' }, d); t.textContent = label;
+    if (k === 'ventana') t.classList.add('lab--left');
     if (animate) pinsTimer.push(setTimeout(() => g.classList.add('on'), 150 + i * 120));
   });
   DESTS.forEach((dst, i) => {
@@ -370,7 +371,7 @@ function drawRoute(tour, instant) {
     const s = svgEl('g', { class: 'stop' + (isAlt ? ' stop--alt' : ''), transform: `translate(${x} ${y})` }, g);
     svgEl('circle', { r: 11, 'vector-effect': 'non-scaling-stroke' }, s);
     const n = svgEl('text', { class: 'n sc' }, s); n.textContent = isAlt ? '·' : String(i + 1);
-    const lab = svgEl('text', { class: 'lab sc', dx: 16, dy: 5 }, s); lab.textContent = N.paradas[k][lang];
+    const lab = svgEl('text', { class: 'lab sc', dx: 16, dy: 5 }, s); lab.textContent = N.paradas[k][lang]; if (k === 'ventana') lab.classList.add('lab--left');
   });
   fitTo([...pts, ...alts.map(k => P[k])]);
   const len = live.getTotalLength();
@@ -610,7 +611,7 @@ function renderCards() {
     const liEl = document.createElement('li'); liEl.className = 'card';
     const priv = t.tipo !== 'compartido';
     const cap = t.id === 'yates' ? '8 · 12 · 15' : t.capacidad ? `${u().hasta} ${t.capacidad}` : '';
-    const sal = t.id === 'cerralvo' ? 'La Ventana' : N.salidas[t.salida].nombre[lang];
+    const sal = N.salidas[t.salida].nombre[lang];
     liEl.innerHTML = `
       <div class="card__img"><div class="gal">${GAL[id].map((g, n) => `<img src="assets/img/${g}.webp" alt="" loading="lazy" decoding="async" width="1200" height="900">`).join('')}</div>${GAL[id].length > 1 ? `<button type="button" class="gal__nav gal__nav--prev" tabindex="-1" aria-hidden="true">‹</button><button type="button" class="gal__nav gal__nav--next" tabindex="-1" aria-hidden="true">›</button><div class="gal__dots" aria-hidden="true">${GAL[id].map((_, n) => `<i class="${n ? '' : 'on'}"></i>`).join('')}</div>` : ''}<span class="card__tag${priv ? ' card__tag--priv' : ''}"></span>${(quien && idx === 0) || (!quien && id === 'es-balandra') ? '<span class="card__badge"></span>' : ''}</div>
       <div class="card__body">

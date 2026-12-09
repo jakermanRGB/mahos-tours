@@ -19,7 +19,7 @@ window.NEGOCIO = {
   salidas: {
     muelle: { nombre: { es: "Muelle Fiscal", en: "Muelle Fiscal pier" }, zona: { es: "Malecón de La Paz", en: "La Paz boardwalk" }, query: "Muelle Fiscal, Malecón, La Paz, Baja California Sur", lat: 24.1607, lon: -110.3146 },
     marina: { nombre: { es: "Marina La Costa", en: "Marina La Costa" }, zona: { es: "Malecón de La Paz", en: "La Paz boardwalk" }, query: "Marina La Costa, La Paz, Baja California Sur", lat: 24.1566, lon: -110.3217 },
-    ventana: { nombre: { es: "La Ventana / Punta Arena", en: "La Ventana / Punta Arena" }, zona: { es: "Por confirmar", en: "To be confirmed" }, query: "La Ventana, Baja California Sur", lat: 24.05, lon: -109.99 }
+    ventana: { nombre: { es: "Ensenada de los Muertos", en: "Ensenada de los Muertos" }, zona: { es: "Bahía de los Sueños, al sur de La Ventana", en: "Bahía de los Sueños, south of La Ventana" }, query: "Ensenada de los Muertos, Baja California Sur", lat: 23.995, lon: -109.827 }
   },
 
   // Paradas de la carta (coordenadas aproximadas; la carta es ilustrativa)
@@ -35,7 +35,7 @@ window.NEGOCIO = {
     islotes:   { es: "Los Islotes · lobos marinos", en: "Los Islotes · sea lions", lat: 24.603, lon: -110.398 },
     pesca:     { es: "Zona de pesca", en: "Fishing grounds", lat: 24.43, lon: -110.20 },
     ballena:   { es: "Zona del tiburón ballena", en: "Whale shark area", lat: 24.205, lon: -110.385 },
-    ventana:   { es: "La Ventana", en: "La Ventana", lat: 24.07, lon: -109.965 },
+    ventana:   { es: "Ensenada de los Muertos", en: "Ensenada de los Muertos", lat: 23.995, lon: -109.827, xy: [880, 862] },
     cerralvo:  { es: "Isla Cerralvo", en: "Cerralvo Island", lat: 24.27, lon: -109.92 }
   },
 
