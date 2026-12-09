@@ -121,22 +121,25 @@ window.NEGOCIO = {
     },
     {
       id: "cerralvo",
-      tipo: "compartido",
-      nombre: { es: "Isla Cerralvo", en: "Cerralvo Island" },
-      linea: { es: "La isla del otro lado: lobos marinos, arrecifes y, si el mar quiere, delfines y mobulas.", en: "The island on the far side: sea lions, reefs and, if the sea allows, dolphins and mobula rays." },
-      duracion: 5, horario: null, salida: "ventana",
+      tipo: "privado",
+      nombre: { es: "Snorkel Safari Cerralvo", en: "Cerralvo Snorkel Safari" },
+      linea: { es: "Seis horas en panga privada con guía naturalista: arrecifes, vida marina y, si el mar quiere, delfines y mobulas.", en: "Six hours on a private panga with a naturalist guide: reefs, marine life and, if the sea allows, dolphins and mobula rays." },
+      duracion: 6, horario: null, salida: "ventana", capacidad: 11,
       ruta: ["ventana", "cerralvo", "ventana"],
       actividades: {
-        es: ["Snorkel con lobos marinos y en arrecifes", "Exploración de la vida marina", "Posible avistamiento de delfines, mobulas y orcas", "Comida en Isla Cerralvo o en una playa de Punta Arena"],
-        en: ["Snorkel with sea lions and over reefs", "Marine life exploring", "Chance to spot dolphins, mobula rays and orcas", "Lunch on Cerralvo or at a Punta Arena beach"]
+        es: ["Snorkel safari en Isla Cerralvo", "Exploración de la vida marina con guía naturalista", "Posible avistamiento de delfines, mobulas y orcas", "Con algunos guías: dron e hidrófono para ver y escuchar el mar desde otra perspectiva"],
+        en: ["Snorkel safari at Cerralvo Island", "Marine life exploring with a naturalist guide", "Chance to spot dolphins, mobula rays and orcas", "With some guides: a drone and a hydrophone to see and hear the sea from another angle"]
       },
       incluye: {
-        es: ["Equipo de snorkel y chalecos salvavidas", "Fruta, agua y bebidas", "Hielera a bordo"],
-        en: ["Snorkel gear and life vests", "Fruit, water and drinks", "Cooler on board"]
+        es: ["6 horas en el mar", "Guía naturalista certificada y capitán local pescador", "Equipo de snorkel: aletas, máscara y snorkel", "Lunch casero fresquito, snack y fruta", "Fotos del día, compartidas después", "Panga privada y cómoda, hasta 11 personas"],
+        en: ["6 hours on the water", "Certified naturalist guide and a local fisherman captain", "Snorkel gear: fins, mask and snorkel", "Fresh homemade lunch, snack and fruit", "Photos of the day, shared afterwards", "A comfortable private panga, up to 11 guests"]
       },
-      nota: { es: "Los avistamientos y las actividades dependen de las condiciones del día.", en: "Wildlife sightings and activities depend on the day's conditions." },
-      noincluye: null,
-      precios: [ { etiqueta: { es: "Compartido", en: "Shared" }, monto: 1600, por: "persona" }, { etiqueta: { es: "Privado, hasta 6", en: "Private, up to 6" }, monto: 10000, por: "grupo" } ],
+      noincluye: {
+        es: ["Traje de neopreno: se renta en $200 por traje"],
+        en: ["Wetsuit: available to rent for $200 MXN each"]
+      },
+      nota: { es: "El tiempo en el mar depende del clima y de la vida marina del día. Si el guía lleva dron e hidrófono, también comparte las fotos y los datos de ciencia que se tomen.", en: "Time on the water depends on the weather and the day's marine life. If your guide brings the drone and hydrophone, the photos and science data are shared with you too." },
+      precios: [ { etiqueta: { es: "Por persona", en: "Per person" }, monto: 3000, por: "persona" } ],
       cobro: "persona"
     },
     {

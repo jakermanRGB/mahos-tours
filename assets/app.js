@@ -132,7 +132,7 @@ const GAL = {
 const ORDER = ['es-balandra', 'tiburon', 'cerralvo', 'es-privado', 'balandra-privado', 'pesca', 'yates'];
 const yateById = (id) => N.yates.find(y => y.id === id);
 const yName = (y) => typeof y.nombre === 'string' ? y.nombre : y.nombre[lang];
-const tipoLabel = (t) => t.id === 'cerralvo' ? u().mixto : u()[t.tipo];
+const tipoLabel = (t) => u()[t.tipo];
 const fromPrice = (t) => t.id === 'yates' ? Math.min(...N.yates.map(y => y.precio)) : t.precios[0].monto;
 function ppLine(t) {
   if (t.id === 'balandra-privado') return u().cu(money(Math.round(12000 / 6)), 6);
@@ -144,7 +144,7 @@ const perPerson = (t) => t.id === 'es-balandra' || t.id === 'tiburon' || t.id ==
 function totalFor(id, p, extra = {}) {
   const a = extra.adultos ?? p, m = extra.menores ?? 0;
   if (id === 'es-balandra') return a * 1300 + m * 1200;
-  if (id === 'cerralvo') return extra.modo === 'privado' ? 10000 : p * 1600;
+  if (id === 'cerralvo') return p * 3000;
   if (id === 'tiburon') return p * 1600;
   if (id === 'pesca') return 6500 + Math.max(0, p - 2) * 500;
   if (id === 'yates') return yateById(extra.barco || 'sea-ray-40').precio;
@@ -195,7 +195,7 @@ const DESTS = [
   { k: 'islotes', tour: 'es-privado', es: ['Los Islotes', 'Colonia de lobos marinos'], en: ['Los Islotes', 'Sea lion colony'] },
   { k: 'ballena', tour: 'tiburon', es: ['Tiburón ballena', 'Dentro de la Bahía de La Paz'], en: ['Whale sharks', 'Inside the Bay of La Paz'] },
   { k: 'pesca', tour: 'pesca', es: ['Pesca deportiva', 'Mar abierto del Cortés'], en: ['Sportfishing', 'Open Sea of Cortez'] },
-  { k: 'cerralvo', tour: 'cerralvo', from: 'ventana', es: ['Isla Cerralvo', 'Lobos, arrecifes, delfines'], en: ['Cerralvo Island', 'Sea lions, reefs, dolphins'] }
+  { k: 'cerralvo', tour: 'cerralvo', from: 'ventana', es: ['Isla Cerralvo', 'Snorkel safari, arrecifes, delfines'], en: ['Cerralvo Island', 'Snorkel safari, reefs, dolphins'] }
 ];
 
 function svgEl(tag, attrs = {}, parent) {
@@ -416,7 +416,7 @@ const detail = $('#detail');
 function limits(t) {
   if (t.id === 'pesca') return [1, 4];
   if (t.id === 'balandra-privado') return [1, 6];
-  if (t.id === 'cerralvo' && state.modo === 'privado') return [1, 6];
+  if (t.id === 'cerralvo') return [1, 11];
   if (t.id === 'yates') return [1, yateById(state.barco).personas];
   return [1, 20];
 }
@@ -454,7 +454,6 @@ function seg(label, key, options, onChange) {
 function renderControls(t) {
   const st = $('.js-steppers', detail), op = $('.js-options', detail);
   st.textContent = ''; op.textContent = '';
-  if (t.id === 'cerralvo') op.appendChild(seg(u().modo, 'modo', [['compartido', u().compartido], ['privado', u().privado]], () => { renderControls(t); updateTotal(); }));
   if (t.id === 'yates') op.appendChild(seg(u().barco, 'barco', N.yates.map(y => [y.id, `${yName(y)} · ${y.personas}`]), () => { renderControls(t); renderPrices(t); renderIncluye(t); updateTotal(); }));
   const [mn, mx] = limits(t);
   if (t.id === 'es-balandra') {
@@ -488,7 +487,6 @@ function fmtFecha(v) {
   return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(lang === 'en' ? 'en-US' : 'es-MX', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
 }
 function tourLabel(t, modo, barco) {
-  if (t.id === 'cerralvo') return `${t.nombre[lang]} (${modo === 'privado' ? u().privado : u().compartido})`;
   if (t.id === 'yates') return `${yName(yateById(barco))}, 8 h`;
   return t.nombre[lang];
 }
@@ -654,15 +652,13 @@ $('.js-next').addEventListener('click', () => stepCards(1));
 
 /* ---------- planeador del hero ---------- */
 const PLAN = () => [
-  ...ORDER.filter(id => id !== 'yates').map(id => ({ v: id, t: TOURS[id].nombre[lang] + (id === 'cerralvo' ? ` (${u().compartido})` : '') })),
-  { v: 'cerralvo:privado', t: u().cerr_priv },
+  ...ORDER.filter(id => id !== 'yates').map(id => ({ v: id, t: TOURS[id].nombre[lang] })),
   ...N.yates.map(y => ({ v: 'yate:' + y.id, t: `${yName(y)} · ${u().hasta} ${y.personas}` }))
 ];
 function optInfo(v, p, a, m) {
   if (v.startsWith('yate:')) { const b = v.slice(5), y = yateById(b); return { id: 'yates', barco: b, tot: y.precio, label: `${yName(y)}, 8 h`, max: y.personas, group: true }; }
-  if (v === 'cerralvo:privado') return { id: 'cerralvo', modo: 'privado', tot: 10000, label: tourLabel(TOURS.cerralvo, 'privado'), max: 6, group: true };
   const t = TOURS[v];
-  const max = v === 'pesca' ? 4 : v === 'balandra-privado' ? 6 : 20;
+  const max = v === 'pesca' ? 4 : v === 'balandra-privado' ? 6 : v === 'cerralvo' ? 11 : 20;
   const tot = v === 'es-balandra' && a !== undefined ? totalFor(v, a + m, { adultos: a, menores: m }) : totalFor(v, p, { modo: 'compartido' });
   return { id: v, modo: 'compartido', tot, label: tourLabel(t, 'compartido'), max, group: !perPerson(t) };
 }
@@ -701,7 +697,7 @@ const sheet = $('#sheet');
 const sh = { v: 'es-balandra', fecha: '', personas: 2, adultos: 2, menores: 0 };
 const shSel = $('.js-sh-tour'), shF = $('.js-sh-fecha');
 shF.min = today;
-const SH_IMG = (v) => v.startsWith('yate:') ? 't-yates' : v === 'cerralvo:privado' ? GAL.cerralvo[0] : (GAL[v] || ['t-es'])[0];
+const SH_IMG = (v) => v.startsWith('yate:') ? 't-yates' : (GAL[v] || ['t-es'])[0];
 function shStepper(key, label, min, max) {
   const wrap = document.createElement('div'); wrap.className = 'stepper';
   const id = 'sh-' + key;
@@ -797,7 +793,7 @@ function paintExtras() {
 /* ---------- portada: el fondo cambia con el tour elegido ---------- */
 const heroAlts = $$('.hero__alt');
 const heroStage = $('.hero__stage');
-const HERO_BG = { 'es-balandra': null, 'tiburon': 'g-tiburon-2', 'cerralvo': 'g-cerralvo-2', 'cerralvo:privado': 'g-cerralvo-2', 'es-privado': 'f-08710', 'balandra-privado': 't-bal', 'pesca': 'h-pesca', 'yate:yate-8': null, 'yate:sea-ray-40': 'y-sr-4', 'yate:chris-craft-45': 'y-cc-5' };
+const HERO_BG = { 'es-balandra': null, 'tiburon': 'g-tiburon-2', 'cerralvo': 'g-cerralvo-2', 'es-privado': 'f-08710', 'balandra-privado': 't-bal', 'pesca': 'h-pesca', 'yate:yate-8': null, 'yate:sea-ray-40': 'y-sr-4', 'yate:chris-craft-45': 'y-cc-5' };
 let heroCur = -1, heroWant = null;
 function heroBg(v) {
   const img = HERO_BG[v] || null;
