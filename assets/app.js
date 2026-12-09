@@ -15,7 +15,7 @@ const UI = {
     modo: 'Modalidad', barco: 'Barco', aprox: 'aprox.', variable: 'Variable',
     porconfirmar: 'por definir', regreso: 'Regreso a', playa: 'Playa a elegir: Punta Lupona, San Gabriel o La Bonanza',
     hasta: 'hasta', abierto: 'Contestando WhatsApp ahora', cerrado: 'Fuera de horario · te contestamos a las ',
-    horario: 'Todos los días · 8:00 a 20:00 (horario de muestra)', yateChip: 'Yate de día completo',
+    horario: 'Todos los días · 9:00 a 19:00', yateChip: 'Yate de día completo',
     desde: 'Desde', por_persona: 'por persona', por_barco: 'por embarcación', total_est: 'total estimado',
     verruta: 'Ver ruta', reservar: 'Reservar', sale: 'Sale de', km: 'km del malecón', km_v: 'km desde La Ventana',
     cu: (m, p) => `o ${m} c/u si van ${p}`, cu_desde: (m, p) => `desde ${m} c/u si van ${p}`, aprox_pp: (m) => `≈ ${m} por persona`, pp: (m) => `${m} por persona`,
@@ -32,7 +32,7 @@ const UI = {
     modo: 'Type', barco: 'Boat', aprox: 'approx.', variable: 'Varies',
     porconfirmar: 'TBD', regreso: 'Back to', playa: 'Beach of your choice: Punta Lupona, San Gabriel or La Bonanza',
     hasta: 'up to', abierto: 'Answering WhatsApp now', cerrado: 'After hours · we reply at ',
-    horario: 'Every day · 8 a.m. to 8 p.m. (sample hours)', yateChip: 'Full-day yacht',
+    horario: 'Every day · 9 a.m. to 7 p.m.', yateChip: 'Full-day yacht',
     desde: 'From', por_persona: 'per person', por_barco: 'per boat', total_est: 'estimated total',
     verruta: 'See route', reservar: 'Book', sale: 'Departs', km: 'km from the boardwalk', km_v: 'km from La Ventana',
     cu: (m, p) => `or ${m} each for ${p}`, cu_desde: (m, p) => `from ${m} each for ${p}`, aprox_pp: (m) => `≈ ${m} per person`, pp: (m) => `${m} per person`,
@@ -858,7 +858,7 @@ function fmtHora(h) {
 function paintHours() {
   const e = estadoAhora();
   $('.hours').classList.toggle('is-closed', !e.abierto);
-  $('.js-estado').textContent = e.abierto ? u().abierto : u().cerrado + fmtHora(e.abre || '08:00');
+  $('.js-estado').textContent = e.abierto ? u().abierto : u().cerrado + fmtHora(e.abre || '09:00');
   $('.js-horario').textContent = u().horario;
 }
 setInterval(paintHours, 60000);

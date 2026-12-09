@@ -690,3 +690,6 @@ button{-webkit-appearance:none;appearance:none}
   .hero__stage.alt-on{background:#08131f}
   .hero__alt{height:64%;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}
 }
+
+/* barra del cel: solo WhatsApp y mapa (no reciben llamadas) */
+nav.actionbar{grid-template-columns:1.6fr 1fr}
