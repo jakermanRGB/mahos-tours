@@ -177,7 +177,7 @@ window.NEGOCIO = {
   },
 
   wa_mensaje: {
-    es: "Hola Maho's Tours, vi su página y quiero reservar.",
-    en: "Hi Maho's Tours! I found your website and I'd like to book."
+    es: "¡Hola Maho's Tours! 👋🌊\nVi su página y quiero reservar un tour. ¿Me ayudan? 🙌",
+    en: "Hi Maho's Tours! 👋🌊\nI found your website and I'd like to book a tour. Can you help me? 🙌"
   }
 };
