@@ -32,7 +32,7 @@
 }
 *{box-sizing:border-box}
 html{overflow-x:hidden;overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;overflow-x:hidden;overflow-x:clip;background:var(--bg);color:var(--navy);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;animation:pagein .6s var(--ease-out) both}
+body{margin:0;overflow-x:hidden;overflow-x:clip;background:var(--bg);color:var(--navy);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 @keyframes pagein{from{opacity:0}to{opacity:1}}
 img{max-width:100%;display:block}
 a{color:inherit}
