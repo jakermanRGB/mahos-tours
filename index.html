@@ -41,10 +41,31 @@
  "@context": "https://schema.org",
  "@graph": [
   {
-   "@type": "TravelAgency",
+   "@type": ["TravelAgency", "LocalBusiness"],
    "@id": "https://jakermanrgb.github.io/mahos-tours/#agencia",
    "name": "Maho's Tours La Paz",
    "url": "https://jakermanrgb.github.io/mahos-tours/",
+   "telephone": "+52 612 230 4220",
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "reservations",
+    "telephone": "+52 612 230 4220",
+    "url": "https://wa.me/526122304220",
+    "availableLanguage": ["es", "en"],
+    "contactOption": "WhatsApp, solo mensajes",
+    "hoursAvailable": {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+     "opens": "09:00",
+     "closes": "19:00"
+    }
+   },
+   "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    "opens": "09:00",
+    "closes": "19:00"
+   },
    "logo": "https://jakermanrgb.github.io/mahos-tours/assets/img/logo-nav.webp",
    "image": "https://jakermanrgb.github.io/mahos-tours/assets/img/og.jpg",
    "description": "Tours compartidos y privados a Isla Espíritu Santo, Balandra, Isla Cerralvo y tiburón ballena; pesca deportiva y yates privados desde el malecón de La Paz, B.C.S.",
@@ -759,6 +780,7 @@
       <img class="foot__logo" src="assets/img/logo-mahos.svg" width="130" height="126" alt="Logo de Maho's Tours" loading="lazy" decoding="async">
       <p class="foot__brand">MAHO'S TOURS · LA PAZ</p>
       <p class="foot__small" data-t="foot.bio">Tours compartidos y privados en el Mar de Cortés. La Paz, Baja California Sur.</p>
+      <p class="foot__small">WhatsApp: <a href="https://wa.me/526122304220" rel="noopener">+52 612 230 4220</a> · <span data-t="foot.horas">solo mensajes, 9:00 a 19:00</span></p>
       <p class="foot__links"><a href="https://www.instagram.com/mahostours/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/Mahostours" target="_blank" rel="noopener">Facebook</a> · <a class="js-wa" href="#" target="_blank" rel="noopener">WhatsApp</a></p>
     </div>
     <div>
@@ -809,7 +831,8 @@
 </dialog>
 
 <script src="assets/datos.js?v=24"></script>
-<script src="assets/i18n.js?v=17"></script>
+<script src="assets/i18n.js?v=18"></script>
 <script src="assets/app.js?v=23" defer></script>
+<script src="assets/webmcp.js?v=1" defer></script>
 </body>
 </html>
